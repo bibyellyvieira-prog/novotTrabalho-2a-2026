@@ -1,428 +1,191 @@
-import { StyleSheet, View, Text, Pressable } from 'react-native';
-import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
-import '@/global.css';
-import { useRouter } from 'expo-router';
+
+import React, { useState } from 'react';
+import {
+  Alert,
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  ActivityIndicator,
+  ScrollView,
+  Pressable,
+} from 'react-native';
+
+import { StatusBar } from 'expo-status-bar';
 
 export default function App() {
-  const router = useRouter();
+  const [gato, setGato] = useState(null);
+  const [carregando, setCarregando] = useState(false);
+
+  const getData = async () => {
+    try {
+      setCarregando(true);
+
+      const response = await fetch(
+        'https://api.thecatapi.com/v1/images/search'
+      );
+
+      if (!response.ok) {
+        Alert.alert('Gatinhos', 'Erro ao buscar a imagem.');
+        return;
+      }
+
+      const result = await response.json();
+
+      if (result.length > 0) {
+        setGato(result[0]);
+      } else {
+        Alert.alert('Gatinhos', 'Nenhum gato encontrado.');
+      }
+    } catch (error) {
+      Alert.alert(
+        'Gatinhos',
+        'Não foi possível carregar. Verifique sua internet.'
+      );
+    } finally {
+      setCarregando(false);
+    }
+  };
+
+  const clearData = () => {
+    setGato(null);
+  };
 
   return (
-    <GluestackUIProvider mode="dark">
-      <View style={styles.container}>
+    <ScrollView contentContainerStyle={styles.container}>
+      <StatusBar style="dark" />
 
-        {/* DECORAÇÕES */}
+      <Text style={styles.emoji}>🐱</Text>
 
-        <Text style={styles.decor1}>✦</Text>
-        <Text style={styles.decor2}>🔴</Text>
-        <Text style={styles.decor3}>👁️</Text>
+      <Text style={styles.titulo}>Mundo dos Gatos</Text>
 
-        {/* TÍTULO */}
+      <Text style={styles.subtitulo}>
+        Um mundo cheio de fofura!
+      </Text>
 
-        <Text style={styles.smallTitle}>
-          HAWKINS
-        </Text>
-
-        <Text style={styles.title}>
-          Stranger
-        </Text>
-
-        <Text style={styles.titleRed}>
-          Things
-        </Text>
-
-        <View style={styles.line} />
-
-        <Text style={styles.subtitle}>
-          Bem-vindo ao outro lado.
-        </Text>
-
-        <Text style={styles.description}>
-          Explore Hawkins, conheça os personagens
-          e descubra os mistérios do Mundo Invertido.
-        </Text>
-
-        {/* BOTÕES */}
-
-        <View style={styles.buttons}>
-
-          <Pressable
-            style={({ pressed }) => [
-              styles.button,
-              pressed && styles.buttonPressed,
-            ]}
-            onPress={() => router.push('/pagina1')}
-          >
-            <Text style={styles.buttonIcon}>
-              🏠
-            </Text>
-
-            <Text style={styles.buttonText}>
-              Explorar Hawkins
-            </Text>
-          </Pressable>
-
-          <Pressable
-            style={({ pressed }) => [
-              styles.button,
-              pressed && styles.buttonPressed,
-            ]}
-            onPress={() => router.push('/pagina2')}
-          >
-            <Text style={styles.buttonIcon}>
-              👁️
-            </Text>
-
-            <Text style={styles.buttonText}>
-              Conhecer o Universo
-            </Text>
-          </Pressable>
-
-          <Pressable
-            style={({ pressed }) => [
-              styles.button,
-              pressed && styles.buttonPressed,
-            ]}
-            onPress={() => router.push('/pagina3')}
-          >
-            <Text style={styles.buttonIcon}>
-              🧇
-            </Text>
-
-            <Text style={styles.buttonText}>
-              Ver Perfil da Eleven
-            </Text>
-          </Pressable>
-
-        </View>
-
-        {/* STATUS */}
-
-        <View style={styles.status}>
-
-          <View style={styles.statusDot} />
-
-          <Text style={styles.statusText}>
-            CONEXÃO COM HAWKINS ESTABELECIDA
+      <View style={styles.card}>
+        {carregando ? (
+          <ActivityIndicator size="large" color="#A855F7" />
+        ) : gato ? (
+          <Image
+            source={{ uri: gato.url }}
+            style={styles.imagem}
+            resizeMode="contain"
+          />
+        ) : (
+          <Text style={styles.mensagem}>
+            🐾 Clique no botão para conhecer um gatinho!
           </Text>
-
-        </View>
-
-        {/* RODAPÉ */}
-
-        <Text style={styles.footer}>
-          🔴 THE UPSIDE DOWN 🔴
-        </Text>
-
+        )}
       </View>
-    </GluestackUIProvider>
+
+      <Text style={styles.info}>
+        {gato
+          ? 'Olha que gatinho fofo! 😻'
+          : 'Seu próximo gatinho espera por você!'}
+      </Text>
+
+      <Pressable
+        style={styles.botao}
+        onPress={getData}
+        disabled={carregando}
+      >
+        <Text style={styles.textoBotao}>
+          🐾 Solicitar Dados
+        </Text>
+      </Pressable>
+
+      <Pressable
+        style={styles.botaoLimpar}
+        onPress={clearData}
+      >
+        <Text style={styles.textoBotao}>
+          🧹 Limpar
+        </Text>
+      </Pressable>
+
+      <Text style={styles.rodape}>
+        Projeto escolar • API de gatos
+      </Text>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-
-  /* FUNDO */
-
   container: {
-    flex: 1,
-
-    backgroundColor: '#050307',
-
+    flexGrow: 1,
+    backgroundColor: '#FFF7FE',
     alignItems: 'center',
-
     justifyContent: 'center',
-
-    paddingHorizontal: 28,
-
-    position: 'relative',
+    padding: 24,
   },
-
-  /* DECORAÇÕES */
-
-  decor1: {
-    position: 'absolute',
-
-    top: 80,
-
-    left: 28,
-
-    color: '#E50914',
-
-    fontSize: 28,
-
-    textShadowColor: '#FF1725',
-
-    textShadowRadius: 12,
+  emoji: {
+    fontSize: 55,
+    marginBottom: 8,
   },
-
-  decor2: {
-    position: 'absolute',
-
-    top: 65,
-
-    right: 28,
-
+  titulo: {
     fontSize: 30,
-
-    textShadowColor: '#FF1725',
-
-    textShadowRadius: 15,
-  },
-
-  decor3: {
-    position: 'absolute',
-
-    bottom: 130,
-
-    right: 30,
-
-    fontSize: 28,
-
-    opacity: 0.35,
-  },
-
-  /* TÍTULO */
-
-  smallTitle: {
-    color: '#E50914',
-
-    fontSize: 11,
-
-    fontWeight: '900',
-
-    letterSpacing: 5,
-
-    marginBottom: 8,
-
-    textShadowColor: '#7A0010',
-
-    textShadowRadius: 8,
-  },
-
-  title: {
-    color: '#FFFFFF',
-
-    fontSize: 46,
-
-    fontWeight: '900',
-
-    lineHeight: 49,
-
+    fontWeight: 'bold',
+    color: '#7E22CE',
     textAlign: 'center',
-
-    textShadowColor: '#7A0010',
-
-    textShadowOffset: {
-      width: 2,
-      height: 2,
-    },
-
-    textShadowRadius: 10,
   },
-
-  titleRed: {
-    color: '#E50914',
-
-    fontSize: 50,
-
-    fontWeight: '900',
-
-    lineHeight: 54,
-
-    textAlign: 'center',
-
-    textShadowColor: '#FF1725',
-
-    textShadowOffset: {
-      width: 0,
-      height: 0,
-    },
-
-    textShadowRadius: 18,
+  subtitulo: {
+    fontSize: 16,
+    color: '#6B4F70',
+    marginTop: 8,
+    marginBottom: 24,
   },
-
-  /* LINHA */
-
-  line: {
-    width: 55,
-
-    height: 2,
-
-    backgroundColor: '#E50914',
-
-    marginVertical: 17,
-
-    shadowColor: '#FF1725',
-
-    shadowOpacity: 0.8,
-
-    shadowRadius: 10,
-  },
-
-  /* TEXTOS */
-
-  subtitle: {
-    color: '#FFFFFF',
-
-    fontSize: 19,
-
-    fontWeight: '700',
-
-    textAlign: 'center',
-
-    marginBottom: 8,
-  },
-
-  description: {
-    color: '#A9979C',
-
-    fontSize: 14,
-
-    lineHeight: 21,
-
-    textAlign: 'center',
-
-    maxWidth: 310,
-
-    marginBottom: 22,
-  },
-
-  /* BOTÕES */
-
-  buttons: {
+  card: {
     width: '100%',
-
-    gap: 11,
-  },
-
-  button: {
-    width: '100%',
-
-    minHeight: 55,
-
-    backgroundColor: '#12070A',
-
-    borderRadius: 15,
-
-    borderWidth: 1,
-
-    borderColor: '#4B1720',
-
-    flexDirection: 'row',
-
-    alignItems: 'center',
-
-    justifyContent: 'center',
-
-    shadowColor: '#E50914',
-
-    shadowOpacity: 0.12,
-
-    shadowRadius: 10,
-
-    elevation: 4,
-  },
-
-  buttonPressed: {
-    backgroundColor: '#300A10',
-
-    borderColor: '#E50914',
-
-    transform: [
-      {
-        scale: 0.97,
-      },
-    ],
-
-    shadowColor: '#FF1725',
-
-    shadowOpacity: 0.45,
-
-    shadowRadius: 15,
-
-    elevation: 8,
-  },
-
-  buttonIcon: {
-    fontSize: 20,
-
-    marginRight: 10,
-  },
-
-  buttonText: {
-    color: '#FFFFFF',
-
-    fontSize: 14,
-
-    fontWeight: '800',
-
-    letterSpacing: 0.3,
-  },
-
-  /* STATUS */
-
-  status: {
-    flexDirection: 'row',
-
-    alignItems: 'center',
-
-    marginTop: 20,
-
-    paddingHorizontal: 14,
-
-    paddingVertical: 9,
-
+    minHeight: 250,
+    backgroundColor: '#FFFFFF',
     borderRadius: 20,
-
-    backgroundColor: '#10070A',
-
-    borderWidth: 1,
-
-    borderColor: '#35151B',
+    borderWidth: 2,
+    borderColor: '#E9D5FF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 12,
   },
-
-  statusDot: {
-    width: 7,
-
-    height: 7,
-
-    borderRadius: 4,
-
-    backgroundColor: '#E50914',
-
-    marginRight: 7,
-
-    shadowColor: '#FF1725',
-
-    shadowOpacity: 1,
-
-    shadowRadius: 7,
+  imagem: {
+    width: '100%',
+    height: 260,
   },
-
-  statusText: {
-    color: '#806D72',
-
-    fontSize: 8,
-
-    fontWeight: '900',
-
-    letterSpacing: 0.8,
+  mensagem: {
+    color: '#7E22CE',
+    fontSize: 17,
+    textAlign: 'center',
+    padding: 20,
   },
-
-  /* RODAPÉ */
-
-  footer: {
-    position: 'absolute',
-
-    bottom: 35,
-
-    color: '#5E4A4F',
-
-    fontSize: 10,
-
-    fontWeight: '900',
-
-    letterSpacing: 2,
+  info: {
+    color: '#6B4F70',
+    fontSize: 16,
+    textAlign: 'center',
+    marginVertical: 20,
   },
-
+  botao: {
+    width: '100%',
+    backgroundColor: '#9333EA',
+    padding: 16,
+    borderRadius: 12,
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  botaoLimpar: {
+    width: '100%',
+    backgroundColor: '#C084FC',
+    padding: 16,
+    borderRadius: 12,
+    alignItems: 'center',
+  },
+  textoBotao: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  rodape: {
+    color: '#8B728E',
+    fontSize: 12,
+    marginTop: 25,
+  },
 });
 
