@@ -1,649 +1,593 @@
+import React, { useState, useEffect } from 'react';
+
 import {
-  Text,
   View,
+  Text,
   StyleSheet,
   ScrollView,
-  ImageBackground,
+  TouchableOpacity,
+  ActivityIndicator
 } from 'react-native';
 
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
 export default function Pagina1() {
-  return (
-    <ImageBackground
-      source={{
-        uri: 'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=80',
-      }}
-      style={styles.background}
-      imageStyle={styles.backgroundImage}
-    >
 
-      {/* CAMADA ESCURA */}
-      <View style={styles.overlay} />
+  const [oraculo, setOraculo] = useState('Oráculo de Delfos');
+  const [carregando, setCarregando] = useState(true);
+  const [selecionado, setSelecionado] = useState(null);
 
-      {/* LUA / LUZ */}
-      <View style={styles.fullMoon}>
-        <Text style={styles.moonSymbol}>🔴</Text>
+  useEffect(() => {
+    carregarSantuario();
+  }, []);
+
+  const carregarSantuario = async () => {
+    try {
+      const dados = await AsyncStorage.getItem('meuSantuario');
+
+      if (dados) {
+        const santuario = JSON.parse(dados);
+        setOraculo(santuario.oraculo || 'Oráculo de Delfos');
+      }
+
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setCarregando(false);
+    }
+  };
+
+  const pilares = [
+    {
+      id: 1,
+      numero: '01',
+      icone: '🦉',
+      titulo: 'SÍMBOLO DA SABEDORIA',
+      nome: 'A Coruja de Atena',
+      descricao:
+        'A coruja era o animal símbolo da deusa Atena, conhecida como deusa da sabedoria, inteligência e estratégia. Na mitologia grega, ela representava o conhecimento, a observação e a capacidade de tomar decisões sábias.',
+      curiosidade:
+        'Atena era considerada uma das deusas mais inteligentes e estratégicas do Olimpo.'
+    },
+    {
+      id: 2,
+      numero: '02',
+      icone: '🔱',
+      titulo: 'DOMÍNIO DOS MARES',
+      nome: 'Poseidon',
+      descricao:
+        'Poseidon era o deus dos mares, oceanos, terremotos e cavalos. Seu principal símbolo era o tridente, uma arma de três pontas que representava seu poder sobre as águas. Os gregos acreditavam que ele controlava as tempestades e as ondas do mar.',
+      curiosidade:
+        'Poseidon era um dos três grandes deuses que dividiram o domínio do universo com Zeus e Hades.'
+    },
+    {
+      id: 3,
+      numero: '03',
+      icone: '🔥',
+      titulo: 'DÁDIVA À HUMANIDADE',
+      nome: 'O Fogo de Prometeu',
+      descricao:
+        'Prometeu foi um titã que, segundo o mito, entregou o fogo aos seres humanos, mesmo contra a vontade de Zeus. O fogo representava o conhecimento, o desenvolvimento e o progresso da humanidade.',
+      curiosidade:
+        'O mito de Prometeu simboliza a busca pelo conhecimento e a importância das descobertas humanas.'
+    },
+    {
+      id: 4,
+      numero: '04',
+      icone: '⚔️',
+      titulo: 'ERA DOS HERÓIS',
+      nome: 'Os Doze Trabalhos de Héracles',
+      descricao:
+        'Héracles, conhecido como Hércules na mitologia romana, ficou famoso por realizar doze trabalhos extremamente difíceis. Entre eles estavam derrotar o Leão de Nemeia e capturar o Cérbero. Suas histórias representam coragem, força e superação.',
+      curiosidade:
+        'Héracles precisou enfrentar desafios enviados pelo rei Euristeu para cumprir os seus doze trabalhos.'
+    }
+  ];
+
+  if (carregando) {
+    return (
+      <View style={styles.loading}>
+        <ActivityIndicator size="large" color="#D8B66A" />
+
+        <Text style={styles.loadingText}>
+          Consultando o Oráculo...
+        </Text>
       </View>
+    );
+  }
 
-      {/* SILHUETA SOBRENATURAL */}
-      <Text style={styles.monsterSilhouette}>
-        👾
-      </Text>
-
-      {/* NÉVOA */}
-      <View style={styles.fog1} />
-      <View style={styles.fog2} />
+  return (
+    <View style={styles.container}>
 
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.content}
       >
 
-        {/* ELEMENTOS SOBRENATURAIS */}
-
-        <Text style={styles.symbol1}>✦</Text>
-        <Text style={styles.symbol2}>✧</Text>
-        <Text style={styles.symbol3}>☾</Text>
-
         {/* CABEÇALHO */}
 
-        <Text style={styles.welcome}>
-          BEM-VINDO A HAWKINS
-        </Text>
+        <View style={styles.heroCard}>
 
-        <Text style={styles.title}>
-          Stranger
-        </Text>
+          <Text style={styles.heroSymbol}>
+            ✦  ⚡  ✦
+          </Text>
 
-        <Text style={styles.titleRed}>
-          Things
-        </Text>
+          <Text style={styles.smallTitle}>
+            MITOLOGIA GREGA
+          </Text>
 
-        <Text style={styles.description}>
-          Uma pequena cidade escondendo
-          experimentos secretos, criaturas
-          e mistérios do Mundo Invertido.
-        </Text>
+          <Text style={styles.title}>
+            MONTE OLIMPO
+          </Text>
 
-        {/* ÁREA PRINCIPAL */}
+          <View style={styles.line} />
 
-        <View style={styles.strangerArea}>
+          <Text style={styles.subtitle}>
+            Entre deuses, heróis e criaturas lendárias,
+            descubra os mistérios da Grécia Antiga.
+          </Text>
 
-          <View style={styles.glow} />
-
-          <View style={styles.mainCircle}>
-
-            <Text style={styles.strangerEmoji}>
-              🔦
-            </Text>
-
-            <Text style={styles.hawkins}>
-              HAWKINS
-            </Text>
-
-          </View>
-
-          {/* ELEMENTO SOBRENATURAL */}
-
-          <View style={styles.eyeBadge}>
-            <Text style={styles.eye}>
-              👁️
-            </Text>
-          </View>
-
-          {/* LUZ */}
-
-          <Text style={styles.miniLight}>
-            💡
+          <Text style={styles.heroBottom}>
+            ✧ O UNIVERSO DOS DEUSES ✧
           </Text>
 
         </View>
 
-        {/* FRASE */}
+        {/* SANTUÁRIO */}
 
-        <View style={styles.quoteCard}>
+        <View style={styles.santuarioCard}>
 
-          <Text style={styles.quoteMark}>
-            “
+          <Text style={styles.santuarioLabel}>
+            SEU LOCAL SAGRADO
           </Text>
 
-          <Text style={styles.quote}>
-            Amigos não mentem. Algumas coisas,
-            porém, vivem no outro lado.
+          <Text style={styles.name}>
+            {oraculo}
           </Text>
 
-          <View style={styles.quoteLine} />
-
-          <Text style={styles.quoteAuthor}>
-            — Stranger Things
+          <Text style={styles.role}>
+            ✦ Centro do Poder Divino ✦
           </Text>
 
         </View>
 
-        {/* ELEMENTOS */}
+        {/* PILARES */}
 
-        <Text style={styles.exploreTitle}>
-          O universo de Hawkins
-        </Text>
+        <View style={styles.heading}>
 
-        <View style={styles.cardsRow}>
+          <Text style={styles.headingSmall}>
+            CONHECIMENTO E LENDAS
+          </Text>
 
-          <View style={styles.smallCard}>
+          <Text style={styles.sectionTitle}>
+            Pilares do Universo Grego
+          </Text>
 
-            <Text style={styles.smallIcon}>
-              🧪
-            </Text>
+          <Text style={styles.sectionSubtitle}>
+            Escolha um dos assuntos e descubra sua história.
+          </Text>
 
-            <Text style={styles.smallTitle}>
-              Laboratório
-            </Text>
+        </View>
 
-            <Text style={styles.smallText}>
-              Experimentos
-            </Text>
+        {pilares.map((item) => (
+
+          <View key={item.id} style={styles.infoCard}>
+
+            <View style={styles.cardTop}>
+
+              <View style={styles.iconBox}>
+                <Text style={styles.infoIcon}>
+                  {item.icone}
+                </Text>
+              </View>
+
+              <View style={styles.infoContent}>
+
+                <Text style={styles.number}>
+                  PILAR {item.numero}
+                </Text>
+
+                <Text style={styles.infoLabel}>
+                  {item.titulo}
+                </Text>
+
+                <Text style={styles.infoValue}>
+                  {item.nome}
+                </Text>
+
+              </View>
+
+            </View>
+
+            <View style={styles.cardDivider} />
+
+            <TouchableOpacity
+              style={[
+                styles.learnButton,
+                selecionado?.id === item.id && styles.activeButton
+              ]}
+              activeOpacity={0.8}
+              onPress={() =>
+                setSelecionado(
+                  selecionado?.id === item.id ? null : item
+                )
+              }
+            >
+
+              <Text style={[
+                styles.learnButtonText,
+                selecionado?.id === item.id && styles.activeButtonText
+              ]}>
+                {selecionado?.id === item.id
+                  ? 'FECHAR EXPLICAÇÃO  ↑'
+                  : 'DESCOBRIR HISTÓRIA  →'}
+              </Text>
+
+            </TouchableOpacity>
+
+            {/* EXPLICAÇÃO ABAIXO DO ASSUNTO */}
+
+            {selecionado?.id === item.id && (
+
+              <View style={styles.detailCard}>
+
+                <Text style={styles.detailSubtitle}>
+                  CONHEÇA A HISTÓRIA
+                </Text>
+
+                <Text style={styles.detailTitle}>
+                  {item.icone} {item.nome}
+                </Text>
+
+                <Text style={styles.detailText}>
+                  {item.descricao}
+                </Text>
+
+                <View style={styles.curiosityBox}>
+
+                  <Text style={styles.curiosityTitle}>
+                    ✦ VOCÊ SABIA?
+                  </Text>
+
+                  <Text style={styles.curiosityText}>
+                    {item.curiosidade}
+                  </Text>
+
+                </View>
+
+              </View>
+
+            )}
 
           </View>
 
-          <View style={styles.smallCard}>
+        ))}
 
-            <Text style={styles.smallIcon}>
-              👾
-            </Text>
+        {/* RODAPÉ */}
 
-            <Text style={styles.smallTitle}>
-              Criaturas
-            </Text>
+        <View style={styles.footer}>
 
-            <Text style={styles.smallText}>
-              Mundo Invertido
-            </Text>
+          <Text style={styles.footerSymbol}>
+            ⚡
+          </Text>
 
-          </View>
+          <Text style={styles.footerText}>
+            GRÉCIA ANTIGA • MITOS • LENDAS
+          </Text>
 
-          <View style={styles.smallCard}>
-
-            <Text style={styles.smallIcon}>
-              🚲
-            </Text>
-
-            <Text style={styles.smallTitle}>
-              Hawkins
-            </Text>
-
-            <Text style={styles.smallText}>
-              Mistérios
-            </Text>
-
-          </View>
+          <Text style={styles.footerSmall}>
+            A história dos deuses nunca será esquecida.
+          </Text>
 
         </View>
 
       </ScrollView>
 
-    </ImageBackground>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
 
-  /* FUNDO */
-
-  background: {
+  container: {
     flex: 1,
-    backgroundColor: '#050307',
+    backgroundColor: '#101A30',
   },
 
-  backgroundImage: {
-    opacity: 0.45,
-  },
-
-  overlay: {
-    ...StyleSheet.absoluteFillObject,
-
-    backgroundColor: '#080107',
-
-    opacity: 0.78,
-  },
-
-  /* LUZ VERMELHA */
-
-  fullMoon: {
-    position: 'absolute',
-
-    top: 65,
-    right: 35,
-
-    width: 100,
-    height: 100,
-
-    borderRadius: 50,
-
-    alignItems: 'center',
+  loading: {
+    flex: 1,
+    backgroundColor: '#101A30',
     justifyContent: 'center',
-
-    backgroundColor: 'rgba(150, 0, 20, 0.15)',
-
-    shadowColor: '#FF1725',
-    shadowOpacity: 0.9,
-    shadowRadius: 35,
-
-    elevation: 15,
+    alignItems: 'center',
   },
 
-  moonSymbol: {
-    fontSize: 55,
+  loadingText: {
+    color: '#FFFFFF',
+    marginTop: 15,
   },
-
-  /* CRIATURA */
-
-  monsterSilhouette: {
-    position: 'absolute',
-
-    top: 125,
-    left: 10,
-
-    fontSize: 95,
-
-    opacity: 0.08,
-  },
-
-  /* NÉVOA */
-
-  fog1: {
-    position: 'absolute',
-
-    width: 400,
-    height: 100,
-
-    left: -100,
-    top: 390,
-
-    backgroundColor: '#6B1020',
-
-    opacity: 0.08,
-
-    borderRadius: 100,
-  },
-
-  fog2: {
-    position: 'absolute',
-
-    width: 350,
-    height: 80,
-
-    right: -100,
-    top: 520,
-
-    backgroundColor: '#49105C',
-
-    opacity: 0.08,
-
-    borderRadius: 100,
-  },
-
-  /* CONTEÚDO */
 
   content: {
     alignItems: 'center',
+    paddingHorizontal: 20,
+    paddingTop: 45,
+    paddingBottom: 45,
+  },
 
+  heroCard: {
+    width: '100%',
+    backgroundColor: '#192B4B',
+    borderRadius: 25,
+    paddingVertical: 32,
     paddingHorizontal: 22,
-
-    paddingTop: 55,
-
-    paddingBottom: 40,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#B89B5E',
+    marginBottom: 22,
   },
 
-  /* SÍMBOLOS */
-
-  symbol1: {
-    position: 'absolute',
-
-    top: 250,
-    left: 30,
-
-    color: '#FF2538',
-
-    fontSize: 25,
+  heroSymbol: {
+    fontSize: 30,
+    color: '#E3C47D',
+    marginBottom: 15,
   },
 
-  symbol2: {
-    position: 'absolute',
-
-    top: 340,
-    right: 30,
-
-    color: '#FFFFFF',
-
-    fontSize: 20,
-  },
-
-  symbol3: {
-    position: 'absolute',
-
-    top: 510,
-    left: 35,
-
-    color: '#FF2538',
-
-    fontSize: 28,
-  },
-
-  /* TÍTULO */
-
-  welcome: {
-    color: '#FF2638',
-
+  smallTitle: {
+    color: '#D8B66A',
     fontSize: 11,
-
-    fontWeight: '900',
-
+    fontWeight: 'bold',
     letterSpacing: 4,
-
-    marginBottom: 7,
   },
 
   title: {
     color: '#FFFFFF',
-
-    fontSize: 43,
-
-    fontWeight: '900',
-
-    lineHeight: 45,
-
-    textShadowColor: '#7A0010',
-
-    textShadowOffset: {
-      width: 2,
-      height: 2,
-    },
-
-    textShadowRadius: 8,
-  },
-
-  titleRed: {
-    color: '#E50914',
-
-    fontSize: 47,
-
-    fontWeight: '900',
-
-    lineHeight: 50,
-
-    textShadowColor: '#FF1A2A',
-
-    textShadowOffset: {
-      width: 0,
-      height: 0,
-    },
-
-    textShadowRadius: 15,
-  },
-
-  description: {
-    color: '#B9AEB2',
-
-    textAlign: 'center',
-
-    fontSize: 14,
-
-    lineHeight: 21,
-
-    marginTop: 14,
-
-    maxWidth: 310,
-  },
-
-  /* ÁREA CENTRAL */
-
-  strangerArea: {
-    width: 310,
-
-    height: 280,
-
-    alignItems: 'center',
-
-    justifyContent: 'center',
-
-    position: 'relative',
-
-    marginTop: 5,
-  },
-
-  glow: {
-    position: 'absolute',
-
-    width: 220,
-
-    height: 220,
-
-    borderRadius: 120,
-
-    backgroundColor: '#3D0710',
-
-    opacity: 0.75,
-
-    shadowColor: '#FF1A2A',
-
-    shadowOpacity: 0.7,
-
-    shadowRadius: 40,
-  },
-
-  mainCircle: {
-    width: 175,
-
-    height: 175,
-
-    borderRadius: 90,
-
-    backgroundColor: 'rgba(20, 7, 10, 0.96)',
-
-    borderWidth: 4,
-
-    borderColor: '#E50914',
-
-    alignItems: 'center',
-
-    justifyContent: 'center',
-
-    shadowColor: '#FF1A2A',
-
-    shadowOpacity: 0.8,
-
-    shadowRadius: 25,
-
-    elevation: 15,
-  },
-
-  strangerEmoji: {
-    fontSize: 70,
-  },
-
-  hawkins: {
-    color: '#FFFFFF',
-
-    fontSize: 9,
-
-    fontWeight: '900',
-
-    letterSpacing: 3,
-
-    marginTop: 6,
-  },
-
-  /* OLHO */
-
-  eyeBadge: {
-    position: 'absolute',
-
-    top: 20,
-
-    left: 30,
-
-    width: 65,
-
-    height: 65,
-
-    borderRadius: 35,
-
-    backgroundColor: '#090306',
-
-    borderWidth: 2,
-
-    borderColor: '#E50914',
-
-    alignItems: 'center',
-
-    justifyContent: 'center',
-
-    shadowColor: '#FF1725',
-
-    shadowOpacity: 0.7,
-
-    shadowRadius: 12,
-
-    elevation: 8,
-  },
-
-  eye: {
     fontSize: 31,
-  },
-
-  miniLight: {
-    position: 'absolute',
-
-    right: 15,
-
-    bottom: 45,
-
-    fontSize: 31,
-  },
-
-  /* FRASE */
-
-  quoteCard: {
-    width: '100%',
-
-    backgroundColor: 'rgba(12, 5, 8, 0.94)',
-
-    borderRadius: 22,
-
-    padding: 22,
-
-    alignItems: 'center',
-
-    borderWidth: 1,
-
-    borderColor: '#4B1720',
-
-    marginTop: 5,
-  },
-
-  quoteMark: {
-    color: '#E50914',
-
-    fontSize: 40,
-
-    height: 35,
-
     fontWeight: '900',
-  },
-
-  quote: {
-    color: '#FFFFFF',
-
-    fontSize: 18,
-
-    fontStyle: 'italic',
-
+    letterSpacing: 2,
     textAlign: 'center',
-
-    lineHeight: 27,
-
-    marginTop: 5,
+    marginTop: 10,
   },
 
-  quoteLine: {
-    width: 45,
-
+  line: {
+    width: 75,
     height: 2,
-
-    backgroundColor: '#E50914',
-
-    marginVertical: 12,
+    backgroundColor: '#D8B66A',
+    marginTop: 17,
+    marginBottom: 15,
   },
 
-  quoteAuthor: {
-    color: '#806D72',
-
-    fontSize: 12,
-  },
-
-  /* CARDS */
-
-  exploreTitle: {
-    alignSelf: 'flex-start',
-
-    color: '#FFFFFF',
-
-    fontSize: 20,
-
-    fontWeight: '900',
-
-    marginTop: 28,
-
-    marginBottom: 14,
-  },
-
-  cardsRow: {
-    width: '100%',
-
-    flexDirection: 'row',
-
-    justifyContent: 'space-between',
-  },
-
-  smallCard: {
-    width: '31%',
-
-    backgroundColor: 'rgba(15, 7, 10, 0.94)',
-
-    borderRadius: 17,
-
-    paddingVertical: 16,
-
-    alignItems: 'center',
-
-    borderWidth: 1,
-
-    borderColor: '#4B1720',
-  },
-
-  smallIcon: {
-    fontSize: 28,
-
-    marginBottom: 7,
-  },
-
-  smallTitle: {
-    color: '#FFFFFF',
-
-    fontSize: 12,
-
-    fontWeight: '900',
-
+  subtitle: {
+    color: '#D9E0EB',
+    fontSize: 14,
     textAlign: 'center',
+    lineHeight: 23,
   },
 
-  smallText: {
-    color: '#8F777D',
-
+  heroBottom: {
+    color: '#D8B66A',
     fontSize: 10,
+    letterSpacing: 2,
+    marginTop: 20,
+  },
 
-    marginTop: 3,
+  santuarioCard: {
+    width: '100%',
+    backgroundColor: '#1A2C4B',
+    borderRadius: 18,
+    padding: 20,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#526785',
+  },
 
+  santuarioLabel: {
+    color: '#D8B66A',
+    fontSize: 10,
+    fontWeight: 'bold',
+    letterSpacing: 3,
+  },
+
+  name: {
+    color: '#FFFFFF',
+    fontSize: 23,
+    fontWeight: 'bold',
+    marginTop: 12,
     textAlign: 'center',
+  },
+
+  role: {
+    color: '#BFCBDD',
+    fontSize: 12,
+    marginTop: 9,
+  },
+
+  heading: {
+    width: '100%',
+    marginTop: 35,
+    marginBottom: 20,
+  },
+
+  headingSmall: {
+    color: '#D8B66A',
+    fontSize: 10,
+    fontWeight: 'bold',
+    letterSpacing: 3,
+  },
+
+  sectionTitle: {
+    color: '#FFFFFF',
+    fontSize: 23,
+    fontWeight: '900',
+    marginTop: 8,
+  },
+
+  sectionSubtitle: {
+    color: '#AEBBD0',
+    fontSize: 13,
+    marginTop: 8,
+  },
+
+  infoCard: {
+    width: '100%',
+    backgroundColor: '#1B2D4A',
+    borderRadius: 20,
+    padding: 18,
+    marginBottom: 17,
+    borderWidth: 1,
+    borderColor: '#405878',
+  },
+
+  cardTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+
+  iconBox: {
+    width: 65,
+    height: 65,
+    borderRadius: 17,
+    backgroundColor: '#293D5C',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 15,
+    borderWidth: 1,
+    borderColor: '#9B8050',
+  },
+
+  infoIcon: {
+    fontSize: 31,
+  },
+
+  infoContent: {
+    flex: 1,
+  },
+
+  number: {
+    color: '#D8B66A',
+    fontSize: 9,
+    fontWeight: 'bold',
+    letterSpacing: 2,
+    marginBottom: 6,
+  },
+
+  infoLabel: {
+    color: '#AEBBD0',
+    fontSize: 10,
+    fontWeight: 'bold',
+    letterSpacing: 1,
+  },
+
+  infoValue: {
+    color: '#FFFFFF',
+    fontSize: 15,
+    fontWeight: 'bold',
+    marginTop: 5,
+  },
+
+  cardDivider: {
+    height: 1,
+    backgroundColor: '#40516B',
+    marginVertical: 16,
+  },
+
+  learnButton: {
+    backgroundColor: '#D8B66A',
+    paddingVertical: 13,
+    borderRadius: 11,
+    alignItems: 'center',
+  },
+
+  activeButton: {
+    backgroundColor: '#344B6C',
+    borderWidth: 1,
+    borderColor: '#D8B66A',
+  },
+
+  learnButtonText: {
+    color: '#17243A',
+    fontSize: 11,
+    fontWeight: '900',
+    letterSpacing: 1,
+  },
+
+  activeButtonText: {
+    color: '#E9CC8C',
+  },
+
+  detailCard: {
+    backgroundColor: '#253B5C',
+    borderRadius: 15,
+    padding: 18,
+    marginTop: 16,
+    borderWidth: 1,
+    borderColor: '#A58A58',
+  },
+
+  detailSubtitle: {
+    color: '#D8B66A',
+    fontSize: 9,
+    fontWeight: 'bold',
+    letterSpacing: 2,
+    marginBottom: 10,
+  },
+
+  detailTitle: {
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: '900',
+    marginBottom: 12,
+  },
+
+  detailText: {
+    color: '#E0E7F1',
+    fontSize: 13,
+    lineHeight: 23,
+    textAlign: 'justify',
+  },
+
+  curiosityBox: {
+    backgroundColor: '#192B46',
+    padding: 14,
+    borderRadius: 12,
+    marginTop: 17,
+    borderLeftWidth: 3,
+    borderLeftColor: '#D8B66A',
+  },
+
+  curiosityTitle: {
+    color: '#D8B66A',
+    fontSize: 11,
+    fontWeight: '900',
+    marginBottom: 8,
+  },
+
+  curiosityText: {
+    color: '#E0E7F1',
+    fontSize: 12,
+    lineHeight: 20,
+  },
+
+  footer: {
+    alignItems: 'center',
+    marginTop: 38,
+  },
+
+  footerSymbol: {
+    color: '#D8B66A',
+    fontSize: 25,
+  },
+
+  footerText: {
+    color: '#D8B66A',
+    fontSize: 10,
+    fontWeight: 'bold',
+    letterSpacing: 2,
+    marginTop: 10,
+  },
+
+  footerSmall: {
+    color: '#8998B0',
+    fontSize: 11,
+    marginTop: 9,
   },
 
 });
-

@@ -1,3 +1,4 @@
+
 import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
 import '@/global.css';
 import { Tabs } from 'expo-router';
@@ -12,76 +13,102 @@ export default function App() {
         screenOptions={{
           headerShown: false,
 
-          /* CORES DO TEMA STRANGER THINGS */
+          // CORES DOS ÍCONES
+          tabBarActiveTintColor: '#75C9E8',
+          tabBarInactiveTintColor: '#71869B',
 
-          tabBarActiveTintColor: '#E50914',
-          tabBarInactiveTintColor: '#806D72',
-
+          // ESTILO DA BARRA
           tabBarStyle: {
-            backgroundColor: '#080306',
+            backgroundColor: '#091525',
+            borderTopColor: '#203D59',
+            borderTopWidth: 1,
+            height: 70,
+            paddingBottom: 9,
+            paddingTop: 8,
 
-            borderTopColor: '#4B1720',
-
-            height: 65,
-
-            paddingBottom: 8,
-
-            paddingTop: 5,
+            elevation: 10,
+            shadowColor: '#000',
+            shadowOffset: {
+              width: 0,
+              height: -3,
+            },
+            shadowOpacity: 0.3,
+            shadowRadius: 8,
           },
 
+          // ESTILO DOS NOMES
           tabBarLabelStyle: {
             fontSize: 11,
+            fontWeight: '800',
+            letterSpacing: 0.5,
+            marginTop: 3,
+          },
 
-            fontWeight: '700',
+          // ANIMAÇÃO E POSICIONAMENTO
+          tabBarItemStyle: {
+            paddingVertical: 2,
           },
         }}
       >
 
-        {/* PÁGINA 1 */}
+        {/* PÁGINA 1 - INÍCIO */}
 
         <Tabs.Screen
           name="pagina1"
           options={{
             title: 'Início',
-
-            tabBarIcon: ({ color, size }) => (
+            tabBarIcon: ({ color, size, focused }) => (
               <Ionicons
-                name="home-outline"
-                size={size}
+                name={focused ? 'home' : 'home-outline'}
+                size={focused ? 25 : 23}
                 color={color}
               />
             ),
           }}
         />
 
-        {/* PÁGINA 2 */}
+        {/* PÁGINA 2 - SOBRE */}
 
         <Tabs.Screen
           name="pagina2"
           options={{
-            title: 'Hawkins',
-
-            tabBarIcon: ({ color, size }) => (
+            title: 'Sobre',
+            tabBarIcon: ({ color, size, focused }) => (
               <Ionicons
-                name="flash-outline"
-                size={size}
+                name={focused ? 'book' : 'book-outline'}
+                size={focused ? 25 : 23}
                 color={color}
               />
             ),
           }}
         />
 
-        {/* PÁGINA 3 */}
+        {/* PÁGINA 3 - DEUSES */}
 
         <Tabs.Screen
           name="pagina3"
           options={{
-            title: 'Perfil',
-
-            tabBarIcon: ({ color, size }) => (
+            title: 'Deuses',
+            tabBarIcon: ({ color, size, focused }) => (
               <Ionicons
-                name="person-outline"
-                size={size}
+                name={focused ? 'sunny' : 'sunny-outline'}
+                size={focused ? 25 : 23}
+                color={color}
+              />
+            ),
+          }}
+        />
+
+        {/* PÁGINA 4 - EGITO */}
+
+        <Tabs.Screen
+          name="pagina4"
+          options={{
+            title: 'Egito',
+            tabBarIcon: ({ color, size, focused }) => (
+              <Ionicons
+                name={focused ? 'library' : 'library-outline'}
+                size={focused ? 25 : 23}
                 color={color}
               />
             ),

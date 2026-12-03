@@ -7,32 +7,32 @@ export default function App() {
       {/* ELEMENTOS DECORATIVOS */}
 
       <Text style={styles.decor1}>✦</Text>
-      <Text style={styles.decor2}>🔴</Text>
-      <Text style={styles.decor3}>👁️</Text>
+      <Text style={styles.decor2}>🏛️</Text>
+      <Text style={styles.decor3}>✧</Text>
 
       {/* CONTEÚDO */}
 
       <Text style={styles.smallTitle}>
-        HAWKINS
+        MITOLOGIA
       </Text>
 
       <Text style={styles.title}>
-        Stranger
+        Deuses do
       </Text>
 
-      <Text style={styles.titleRed}>
-        Things
+      <Text style={styles.titleGold}>
+        Olimpo
       </Text>
 
       <View style={styles.line} />
 
       <Text style={styles.subtitle}>
-        Bem-vindo ao outro lado.
+        Bem-vindo ao monte sagrado.
       </Text>
 
       <Text style={styles.description}>
-        Explore Hawkins, conheça seus personagens
-        e descubra os mistérios do Mundo Invertido.
+        Explore o Olimpo, conheça as divindades
+        e descubra os mistérios dos antigos deuses gregos.
       </Text>
 
       {/* INDICADOR */}
@@ -41,14 +41,14 @@ export default function App() {
         <View style={styles.statusDot} />
 
         <Text style={styles.statusText}>
-          CONEXÃO COM HAWKINS ESTABELECIDA
+          CONEXÃO COM O OLIMPO ESTABELECIDA
         </Text>
       </View>
 
       {/* RODAPÉ */}
 
       <Text style={styles.footer}>
-        🔴 THE UPSIDE DOWN 🔴
+        ⚡ OLIMPO • MITOS • LENDA ⚡
       </Text>
 
     </View>
@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
 
-    backgroundColor: '#050307',
+    backgroundColor: '#080D19',
 
     alignItems: 'center',
 
@@ -82,13 +82,13 @@ const styles = StyleSheet.create({
 
     left: 30,
 
-    color: '#E50914',
+    color: '#D4AF37',
 
-    fontSize: 28,
+    fontSize: 25,
 
-    textShadowColor: '#FF1725',
+    textShadowColor: '#D4AF37',
 
-    textShadowRadius: 12,
+    textShadowRadius: 8,
   },
 
   decor2: {
@@ -98,11 +98,11 @@ const styles = StyleSheet.create({
 
     right: 30,
 
-    fontSize: 30,
+    fontSize: 28,
 
-    textShadowColor: '#FF1725',
+    textShadowColor: '#D4AF37',
 
-    textShadowRadius: 15,
+    textShadowRadius: 8,
   },
 
   decor3: {
@@ -112,27 +112,29 @@ const styles = StyleSheet.create({
 
     right: 35,
 
-    fontSize: 28,
+    color: '#D4AF37',
 
-    opacity: 0.4,
+    fontSize: 23,
+
+    opacity: 0.6,
   },
 
   /* TÍTULO */
 
   smallTitle: {
-    color: '#E50914',
+    color: '#D4AF37',
 
-    fontSize: 12,
+    fontSize: 11,
 
     fontWeight: '900',
 
-    letterSpacing: 5,
+    letterSpacing: 4,
 
     marginBottom: 8,
 
-    textShadowColor: '#7A0010',
+    textShadowColor: '#665426',
 
-    textShadowRadius: 8,
+    textShadowRadius: 6,
   },
 
   title: {
@@ -146,18 +148,18 @@ const styles = StyleSheet.create({
 
     textAlign: 'center',
 
-    textShadowColor: '#7A0010',
+    textShadowColor: '#665426',
 
     textShadowOffset: {
       width: 2,
       height: 2,
     },
 
-    textShadowRadius: 10,
+    textShadowRadius: 8,
   },
 
-  titleRed: {
-    color: '#E50914',
+  titleGold: {
+    color: '#D4AF37',
 
     fontSize: 52,
 
@@ -167,14 +169,14 @@ const styles = StyleSheet.create({
 
     textAlign: 'center',
 
-    textShadowColor: '#FF1725',
+    textShadowColor: '#D4AF37',
 
     textShadowOffset: {
       width: 0,
       height: 0,
     },
 
-    textShadowRadius: 18,
+    textShadowRadius: 12,
   },
 
   /* LINHA */
@@ -184,15 +186,15 @@ const styles = StyleSheet.create({
 
     height: 2,
 
-    backgroundColor: '#E50914',
+    backgroundColor: '#D4AF37',
 
     marginVertical: 20,
 
-    shadowColor: '#FF1725',
+    shadowColor: '#D4AF37',
 
     shadowOpacity: 0.8,
 
-    shadowRadius: 10,
+    shadowRadius: 8,
   },
 
   /* TEXTOS */
@@ -210,7 +212,7 @@ const styles = StyleSheet.create({
   },
 
   description: {
-    color: '#A9979C',
+    color: '#C5CEDD',
 
     fontSize: 14,
 
@@ -236,11 +238,11 @@ const styles = StyleSheet.create({
 
     borderRadius: 20,
 
-    backgroundColor: '#10070A',
+    backgroundColor: '#111A2B',
 
     borderWidth: 1,
 
-    borderColor: '#4B1720',
+    borderColor: '#665426',
   },
 
   statusDot: {
@@ -250,19 +252,19 @@ const styles = StyleSheet.create({
 
     borderRadius: 4,
 
-    backgroundColor: '#E50914',
+    backgroundColor: '#D4AF37',
 
     marginRight: 8,
 
-    shadowColor: '#FF1725',
+    shadowColor: '#D4AF37',
 
     shadowOpacity: 1,
 
-    shadowRadius: 7,
+    shadowRadius: 5,
   },
 
   statusText: {
-    color: '#806D72',
+    color: '#B9C1D0',
 
     fontSize: 9,
 
@@ -278,7 +280,7 @@ const styles = StyleSheet.create({
 
     bottom: 45,
 
-    color: '#5E4A4F',
+    color: '#B29B5C',
 
     fontSize: 10,
 

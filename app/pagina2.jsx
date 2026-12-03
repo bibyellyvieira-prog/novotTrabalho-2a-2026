@@ -1,550 +1,419 @@
-import { Text, View, StyleSheet, ScrollView } from 'react-native';
+
+import React from 'react';
+
+import {
+  Text,
+  View,
+  StyleSheet,
+  ScrollView
+} from 'react-native';
+
+// COMPONENTE DOS CARDS COM EMOJIS
+
+function Card({ emoji, titulo, texto }) {
+  return (
+    <View style={styles.card}>
+
+      <View style={styles.cardImage}>
+        <Text style={styles.emoji}>
+          {emoji}
+        </Text>
+      </View>
+
+      <View style={styles.cardContent}>
+
+        <Text style={styles.cardTitle}>
+          {titulo}
+        </Text>
+
+        <Text style={styles.cardText}>
+          {texto}
+        </Text>
+
+      </View>
+
+    </View>
+  );
+}
 
 export default function Pagina2() {
+
   return (
+
     <ScrollView
       style={styles.container}
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
     >
 
-      {/* ELEMENTOS DECORATIVOS */}
-      <Text style={styles.decor1}>☾</Text>
-      <Text style={styles.decor2}>✦</Text>
-      <Text style={styles.decor3}>🔴</Text>
+      {/* DECORAÇÃO */}
+
+      <Text style={styles.decor1}>✦</Text>
+      <Text style={styles.decor2}>✧</Text>
 
       {/* TÍTULO */}
 
-      <Text style={styles.light}>
-        💡
+      <Text style={styles.smallTitle}>
+        HISTÓRIA E CULTURA
       </Text>
 
       <Text style={styles.title}>
         Sobre
       </Text>
 
-      <Text style={styles.titleRed}>
-        Stranger Things
+      <Text style={styles.titleGold}>
+        Mitologia Grega
       </Text>
 
       <Text style={styles.subtitle}>
-        Conheça o universo de Hawkins, seus personagens,
-        o Mundo Invertido e os mistérios que transformaram
-        uma pequena cidade em palco de acontecimentos sobrenaturais.
+        Conheça a história da Grécia Antiga, seus deuses,
+        heróis, criaturas mitológicas e os mistérios
+        de uma das civilizações mais fascinantes
+        da humanidade.
       </Text>
 
-      {/* CARD — A SÉRIE */}
+      {/* DESTAQUE PRINCIPAL */}
 
-      <View style={styles.card}>
-
-        <Text style={styles.cardIcon}>
-          📺
+      <View style={styles.banner}>
+        <Text style={styles.bannerEmoji}>
+          🏛️ ⚡ 🏛️
         </Text>
+      </View>
 
-        <View style={styles.cardContent}>
+      <Text style={styles.bannerCaption}>
+        OS MISTÉRIOS DO OLIMPO
+      </Text>
 
-          <Text style={styles.cardTitle}>
-            A Série
+      {/* MITOLOGIA */}
+
+      <Card
+        emoji="📜"
+        titulo="A Mitologia Grega"
+        texto="A mitologia grega reúne histórias sobre deuses, heróis e criaturas fantásticas. Esses mitos explicavam a origem do mundo, os fenômenos da natureza e os mistérios da existência humana."
+      />
+
+      {/* GRÉCIA ANTIGA */}
+
+      <Card
+        emoji="🏛️"
+        titulo="Grécia Antiga"
+        texto="A Grécia Antiga foi uma civilização que influenciou profundamente a cultura ocidental. Desenvolveu importantes ideias sobre filosofia, política, matemática, arquitetura e democracia."
+      />
+
+      {/* ZEUS */}
+
+      <Card
+        emoji="⚡"
+        titulo="Zeus"
+        texto="Zeus é o rei dos deuses do Olimpo e deus dos céus e dos trovões. Filho de Cronos e Reia, tornou-se governante dos deuses após derrotar os Titãs."
+      />
+
+      {/* MONTE OLIMPO */}
+
+      <View style={styles.specialCard}>
+
+        <View style={styles.specialImage}>
+          <Text style={styles.specialEmoji}>
+            ⛰️
           </Text>
-
-          <Text style={styles.cardText}>
-            Stranger Things acompanha um grupo de amigos
-            que começa a investigar acontecimentos estranhos
-            após o desaparecimento de Will Byers. A busca
-            revela experimentos secretos, poderes sobrenaturais
-            e uma dimensão assustadora.
-          </Text>
-
         </View>
 
-      </View>
-
-      {/* CARD — HAWKINS */}
-
-      <View style={styles.card}>
-
-        <Text style={styles.cardIcon}>
-          🏘️
+        <Text style={styles.specialTitle}>
+          O Monte Olimpo
         </Text>
 
-        <View style={styles.cardContent}>
-
-          <Text style={styles.cardTitle}>
-            Hawkins
-          </Text>
-
-          <Text style={styles.cardText}>
-            Hawkins é uma pequena cidade aparentemente comum.
-            Porém, por trás de sua tranquilidade existem
-            experimentos secretos, acontecimentos sobrenaturais
-            e uma conexão misteriosa com outra dimensão.
-          </Text>
-
-        </View>
-
-      </View>
-
-      {/* CARD — ELEVEN */}
-
-      <View style={styles.card}>
-
-        <Text style={styles.cardIcon}>
-          🧇
+        <Text style={styles.specialText}>
+          Na mitologia grega, o Monte Olimpo era considerado
+          a morada dos principais deuses. De lá, Zeus e os
+          demais deuses governavam o mundo dos mortais,
+          interferindo em suas histórias e destinos.
         </Text>
 
-        <View style={styles.cardContent}>
+        <View style={styles.lineGold} />
 
-          <Text style={styles.cardTitle}>
-            Eleven
-          </Text>
-
-          <Text style={styles.cardText}>
-            Eleven é uma garota com habilidades psíquicas
-            extraordinárias. Depois de escapar do laboratório,
-            ela encontra novos amigos e passa a descobrir
-            mais sobre seu passado e seus poderes.
-          </Text>
-
-        </View>
-
-      </View>
-
-      {/* CARD ESPECIAL — MUNDO INVERTIDO */}
-
-      <View style={styles.supernaturalCard}>
-
-        <Text style={styles.upsideDown}>
-          👁️
-        </Text>
-
-        <Text style={styles.supernaturalTitle}>
-          O Mundo Invertido
-        </Text>
-
-        <Text style={styles.supernaturalText}>
-          Uma dimensão sombria e perigosa conectada a Hawkins.
-          O Mundo Invertido é habitado por criaturas e possui
-          uma versão distorcida da cidade.
-        </Text>
-
-        <View style={styles.lineRed} />
-
-        <Text style={styles.supernaturalSmall}>
-          O OUTRO LADO ESTÁ MAIS PERTO DO QUE PARECE
+        <Text style={styles.specialSmall}>
+          A MORADA DOS GRANDES DEUSES
         </Text>
 
       </View>
 
-      {/* CARD — LABORATÓRIO */}
+      {/* DEUSES */}
 
-      <View style={styles.card}>
+      <Card
+        emoji="🌩️"
+        titulo="Os Deuses do Olimpo"
+        texto="Zeus, Hera, Poseidon, Atena, Apolo, Ártemis, Afrodite, Ares, Hermes, Hefesto, Deméter e Dionísio são alguns dos principais deuses da mitologia grega."
+      />
 
-        <Text style={styles.cardIcon}>
-          🧪
-        </Text>
+      {/* HERÓIS */}
 
-        <View style={styles.cardContent}>
+      <Card
+        emoji="🛡️"
+        titulo="Heróis Gregos"
+        texto="Hércules, Perseu, Aquiles e Odisseu são heróis famosos das narrativas gregas. Suas aventuras envolvem desafios, monstros, batalhas e intervenções dos deuses."
+      />
 
-          <Text style={styles.cardTitle}>
-            Laboratório de Hawkins
-          </Text>
+      {/* CRIATURAS */}
 
-          <Text style={styles.cardText}>
-            O laboratório é um dos principais pontos ligados
-            aos mistérios da cidade. Experimentos realizados
-            no local estão relacionados aos poderes de Eleven
-            e à abertura de uma passagem para outra dimensão.
-          </Text>
+      <Card
+        emoji="🐉"
+        titulo="Criaturas Mitológicas"
+        texto="A mitologia grega apresenta criaturas fascinantes, como o Minotauro, a Medusa, a Hidra de Lerna, o Pégaso e Cérbero, guardião do mundo dos mortos."
+      />
 
-        </View>
+      {/* FILOSOFIA */}
 
-      </View>
+      <Card
+        emoji="📚"
+        titulo="Filosofia Grega"
+        texto="Filósofos como Sócrates, Platão e Aristóteles transformaram a maneira como as pessoas pensavam sobre a natureza, a sociedade, o conhecimento e a existência humana."
+      />
 
-      {/* CARD — O GRUPO */}
-
-      <View style={styles.card}>
-
-        <Text style={styles.cardIcon}>
-          🚲
-        </Text>
-
-        <View style={styles.cardContent}>
-
-          <Text style={styles.cardTitle}>
-            O Grupo
-          </Text>
-
-          <Text style={styles.cardText}>
-            Mike, Dustin, Lucas, Will, Eleven e seus amigos
-            enfrentam juntos os perigos que surgem em Hawkins.
-            A amizade e a união são essenciais para enfrentar
-            as ameaças do Mundo Invertido.
-          </Text>
-
-        </View>
-
-      </View>
-
-      {/* FRASE */}
+      {/* FRASE FINAL */}
 
       <View style={styles.quoteCard}>
 
-        <Text style={styles.quoteMark}>
-          “
-        </Text>
-
         <Text style={styles.quote}>
-          Em Hawkins, o estranho
-          nunca está muito longe.
+          "Os mitos são histórias que atravessam
+          os séculos e mantêm vivos os mistérios
+          dos antigos deuses."
         </Text>
 
         <View style={styles.quoteLine} />
 
         <Text style={styles.quoteAuthor}>
-          — Hawkins, Indiana
+          GRÉCIA ANTIGA
         </Text>
 
       </View>
+
+      {/* RODAPÉ */}
+
+      <Text style={styles.footer}>
+        OLIMPO • HISTÓRIA • DEUSES • HERÓIS
+      </Text>
 
     </ScrollView>
   );
 }
 
-const styles = StyleSheet.create({
+// ESTILIZAÇÃO
 
-  /* FUNDO */
+const styles = StyleSheet.create({
 
   container: {
     flex: 1,
-    backgroundColor: '#050307',
+    backgroundColor: '#101A30',
   },
 
   content: {
-    paddingHorizontal: 24,
+    paddingHorizontal: 22,
     paddingTop: 60,
-    paddingBottom: 40,
+    paddingBottom: 45,
   },
-
-  /* DECORAÇÕES */
 
   decor1: {
     position: 'absolute',
-    top: 40,
+    top: 45,
     right: 30,
-
-    color: '#E50914',
-
-    fontSize: 28,
-
-    textShadowColor: '#FF1A2A',
-    textShadowRadius: 10,
+    color: '#D8B66A',
+    fontSize: 30,
   },
 
   decor2: {
     position: 'absolute',
-    top: 170,
-    right: 22,
-
+    top: 180,
+    right: 25,
     color: '#FFFFFF',
-
-    fontSize: 22,
+    fontSize: 23,
   },
 
-  decor3: {
-    position: 'absolute',
-    bottom: 120,
-    left: 25,
-
-    fontSize: 25,
-
-    opacity: 0.8,
-  },
-
-  /* TÍTULO */
-
-  light: {
-    fontSize: 40,
-
-    marginBottom: 5,
-
-    textShadowColor: '#FF1A2A',
-    textShadowRadius: 15,
+  smallTitle: {
+    color: '#D8B66A',
+    fontSize: 11,
+    fontWeight: '900',
+    letterSpacing: 4,
+    marginBottom: 8,
   },
 
   title: {
     color: '#FFFFFF',
-
-    fontSize: 34,
-
+    fontSize: 38,
     fontWeight: '900',
-
-    lineHeight: 39,
-
-    textShadowColor: '#7A0010',
-    textShadowOffset: {
-      width: 1,
-      height: 1,
-    },
-    textShadowRadius: 7,
   },
 
-  titleRed: {
-    color: '#E50914',
-
-    fontSize: 39,
-
+  titleGold: {
+    color: '#D8B66A',
+    fontSize: 33,
     fontWeight: '900',
-
-    lineHeight: 44,
-
-    textShadowColor: '#FF1725',
-
-    textShadowOffset: {
-      width: 0,
-      height: 0,
-    },
-
-    textShadowRadius: 12,
+    marginTop: 2,
   },
 
   subtitle: {
-    color: '#B9AEB2',
-
-    fontSize: 15,
-
-    lineHeight: 22,
-
-    marginTop: 10,
-
-    marginBottom: 28,
+    color: '#D5DCE8',
+    fontSize: 14,
+    lineHeight: 23,
+    marginTop: 15,
+    marginBottom: 25,
   },
 
-  /* CARDS */
+  banner: {
+    width: '100%',
+    height: 220,
+    borderRadius: 22,
+    borderWidth: 2,
+    borderColor: '#D8B66A',
+    backgroundColor: '#1B2D4A',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  bannerEmoji: {
+    fontSize: 65,
+  },
+
+  bannerCaption: {
+    color: '#D8B66A',
+    fontSize: 11,
+    fontWeight: '900',
+    letterSpacing: 3,
+    textAlign: 'center',
+    marginTop: 13,
+    marginBottom: 25,
+  },
 
   card: {
     width: '100%',
-
-    minHeight: 125,
-
-    backgroundColor: '#10070A',
-
+    backgroundColor: '#1B2D4A',
     borderRadius: 20,
-
-    padding: 17,
-
-    marginBottom: 15,
-
-    flexDirection: 'row',
-
-    alignItems: 'center',
-
+    marginBottom: 18,
+    overflow: 'hidden',
     borderWidth: 1,
-
-    borderColor: '#4B1720',
-
-    shadowColor: '#000000',
-
-    shadowOpacity: 0.45,
-
-    shadowRadius: 8,
-
-    elevation: 4,
+    borderColor: '#526582',
+    elevation: 5,
   },
 
-  cardIcon: {
-    fontSize: 35,
+  cardImage: {
+    width: '100%',
+    height: 185,
+    backgroundColor: '#253B5C',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
 
-    width: 52,
-
-    textAlign: 'center',
-
-    marginRight: 12,
+  emoji: {
+    fontSize: 75,
   },
 
   cardContent: {
-    flex: 1,
+    padding: 18,
   },
 
   cardTitle: {
-    color: '#E50914',
-
-    fontSize: 18,
-
+    color: '#D8B66A',
+    fontSize: 20,
     fontWeight: '900',
-
-    marginBottom: 6,
-
-    textShadowColor: '#7A0010',
-
-    textShadowRadius: 5,
+    marginBottom: 9,
   },
 
   cardText: {
-    color: '#D8CCCF',
-
+    color: '#E5EAF2',
     fontSize: 13,
-
-    lineHeight: 19,
+    lineHeight: 21,
   },
 
-  /* CARD MUNDO INVERTIDO */
-
-  supernaturalCard: {
+  specialCard: {
     width: '100%',
-
-    backgroundColor: '#18070D',
-
+    backgroundColor: '#1B2D4A',
     borderRadius: 22,
-
-    padding: 22,
-
-    marginBottom: 15,
-
-    alignItems: 'center',
-
+    marginBottom: 18,
+    overflow: 'hidden',
     borderWidth: 1,
-
-    borderColor: '#7A1A28',
-
-    shadowColor: '#E50914',
-
-    shadowOpacity: 0.22,
-
-    shadowRadius: 18,
-
-    elevation: 7,
+    borderColor: '#D8B66A',
+    alignItems: 'center',
+    paddingBottom: 22,
   },
 
-  upsideDown: {
-    fontSize: 52,
-
-    marginBottom: 8,
-
-    textShadowColor: '#FF1725',
-
-    textShadowRadius: 12,
+  specialImage: {
+    width: '100%',
+    height: 210,
+    backgroundColor: '#253B5C',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 
-  supernaturalTitle: {
-    color: '#FFFFFF',
+  specialEmoji: {
+    fontSize: 85,
+  },
 
-    fontSize: 21,
-
+  specialTitle: {
+    color: '#D8B66A',
+    fontSize: 23,
     fontWeight: '900',
-
-    textAlign: 'center',
-
-    textShadowColor: '#E50914',
-
-    textShadowRadius: 8,
+    marginTop: 20,
   },
 
-  supernaturalText: {
-    color: '#C5AEB3',
-
+  specialText: {
+    color: '#E5EAF2',
     fontSize: 13,
-
-    lineHeight: 20,
-
+    lineHeight: 22,
     textAlign: 'center',
-
-    marginTop: 8,
+    paddingHorizontal: 20,
+    marginTop: 10,
   },
 
-  lineRed: {
-    width: 50,
-
+  lineGold: {
+    width: 55,
     height: 2,
-
-    backgroundColor: '#E50914',
-
-    marginVertical: 13,
-
-    shadowColor: '#FF1725',
-
-    shadowRadius: 8,
-
-    shadowOpacity: 0.8,
+    backgroundColor: '#D8B66A',
+    marginVertical: 15,
   },
 
-  supernaturalSmall: {
-    color: '#E50914',
-
-    fontSize: 9,
-
+  specialSmall: {
+    color: '#D8B66A',
+    fontSize: 10,
     fontWeight: '900',
-
-    letterSpacing: 1.5,
-
-    textAlign: 'center',
+    letterSpacing: 2,
   },
-
-  /* FRASE */
 
   quoteCard: {
-    width: '100%',
-
-    backgroundColor: '#12070A',
-
+    backgroundColor: '#1B2D4A',
     borderRadius: 20,
-
-    padding: 22,
-
+    padding: 25,
     alignItems: 'center',
-
     borderWidth: 1,
-
-    borderColor: '#4B1720',
-
+    borderColor: '#526582',
     marginTop: 5,
-
-    shadowColor: '#E50914',
-
-    shadowOpacity: 0.12,
-
-    shadowRadius: 12,
-
-    elevation: 4,
-  },
-
-  quoteMark: {
-    color: '#E50914',
-
-    fontSize: 40,
-
-    height: 35,
-
-    fontWeight: '900',
   },
 
   quote: {
     color: '#FFFFFF',
-
     fontSize: 18,
-
     fontStyle: 'italic',
-
     textAlign: 'center',
-
-    lineHeight: 27,
-
-    marginTop: 5,
+    lineHeight: 28,
   },
 
   quoteLine: {
-    width: 45,
-
+    width: 50,
     height: 2,
-
-    backgroundColor: '#E50914',
-
-    marginVertical: 12,
+    backgroundColor: '#D8B66A',
+    marginVertical: 15,
   },
 
   quoteAuthor: {
-    color: '#806D72',
+    color: '#D8B66A',
+    fontSize: 11,
+    fontWeight: '900',
+    letterSpacing: 2,
+  },
 
-    fontSize: 12,
+  footer: {
+    color: '#D8B66A',
+    fontSize: 10,
+    marginTop: 28,
+    letterSpacing: 1.5,
+    textAlign: 'center',
   },
 
 });

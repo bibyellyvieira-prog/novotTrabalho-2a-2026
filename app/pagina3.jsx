@@ -1,657 +1,337 @@
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import React, { useState } from 'react';
 
-export default function Pagina3() {
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+  Linking
+} from 'react-native';
+
+const deuses = [
+  {
+    nome: '⚡ Zeus',
+    funcao: 'Rei dos deuses e senhor do Olimpo.',
+    informacao: 'Zeus era o deus dos céus, dos trovões e dos relâmpagos. Governava os outros deuses e era conhecido por seu poder e autoridade. Seu principal símbolo era o raio.'
+  },
+  {
+    nome: '🌊 Poseidon',
+    funcao: 'Deus dos mares e oceanos.',
+    informacao: 'Poseidon era irmão de Zeus e governava os mares, oceanos e terremotos. Era conhecido por seu tridente, objeto que representava seu poder sobre as águas.'
+  },
+  {
+    nome: '🦉 Atena',
+    funcao: 'Deusa da sabedoria e da estratégia.',
+    informacao: 'Atena era a deusa da inteligência, da sabedoria, das artes e da guerra estratégica. Também era considerada protetora da cidade de Atenas. Sua representação mais conhecida era a coruja.'
+  },
+  {
+    nome: '💗 Afrodite',
+    funcao: 'Deusa do amor e da beleza.',
+    informacao: 'Afrodite era a deusa do amor, da beleza e da paixão. Entre seus símbolos estavam a pomba e a concha.'
+  },
+  {
+    nome: '☀️ Apolo',
+    funcao: 'Deus da música, da luz e da poesia.',
+    informacao: 'Apolo era associado à música, à poesia, à profecia e à cura. Também tinha ligação com o Sol. A lira e o arco eram alguns de seus símbolos.'
+  },
+  {
+    nome: '🌙 Ártemis',
+    funcao: 'Deusa da caça e da natureza.',
+    informacao: 'Ártemis era a deusa da caça, dos animais selvagens e da natureza. Também era associada à proteção das jovens. Seu símbolo mais conhecido era o arco e flecha.'
+  },
+  {
+    nome: '🔥 Hefesto',
+    funcao: 'Deus do fogo e da metalurgia.',
+    informacao: 'Hefesto era responsável pela fabricação de armas, armaduras e objetos extraordinários para os deuses. Era associado ao fogo, aos metais e aos trabalhos artesanais.'
+  },
+  {
+    nome: '🪽 Hermes',
+    funcao: 'Mensageiro dos deuses.',
+    informacao: 'Hermes era o mensageiro dos deuses e estava ligado às viagens, ao comércio e à comunicação. Era conhecido por suas sandálias aladas e por sua velocidade.'
+  },
+  {
+    nome: '🍇 Dionísio',
+    funcao: 'Deus do vinho e das festas.',
+    informacao: 'Dionísio era associado ao vinho, às celebrações, ao teatro e à fertilidade. Representava a alegria e as festividades.'
+  },
+  {
+    nome: '🌾 Deméter',
+    funcao: 'Deusa da agricultura e das colheitas.',
+    informacao: 'Deméter era responsável pela agricultura, pelas plantações e pela fertilidade da terra. Sua história está relacionada à sua filha Perséfone e à origem das estações do ano.'
+  }
+];
+
+export default function pagina3() {
+
+  const [deusSelecionado, setDeusSelecionado] = useState(null);
+
+  const abrirSite = async () => {
+    try {
+      await Linking.openURL(
+        'https://pt.wikipedia.org/wiki/Mitologia_grega'
+      );
+    } catch (error) {
+      console.log('Erro ao abrir o site:', error);
+    }
+  };
+
   return (
-    <View style={styles.container}>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.content}
+
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.conteudo}
+      showsVerticalScrollIndicator={false}
+    >
+
+      <Text style={styles.decoracao}>✦</Text>
+      <Text style={styles.decoracao2}>☾</Text>
+
+      <Text style={styles.titulo}>
+        DEUSES DO OLIMPO
+      </Text>
+
+      <Text style={styles.subtitulo}>
+        Conheça os deuses e suas histórias da Grécia Antiga.
+      </Text>
+
+      <View style={styles.iconeContainer}>
+        <Text style={styles.icone}>🏛️</Text>
+      </View>
+
+      {/* BOTÃO DA WIKIPÉDIA */}
+
+      <TouchableOpacity
+        style={styles.apiButton}
+        onPress={abrirSite}
+        activeOpacity={0.7}
       >
-
-        {/* ELEMENTOS DECORATIVOS */}
-        <Text style={styles.decor1}>✦</Text>
-        <Text style={styles.decor2}>🔴</Text>
-        <Text style={styles.decor3}>☾</Text>
-        <Text style={styles.decor4}>👁️</Text>
-
-        {/* TÍTULO */}
-
-        <Text style={styles.smallTitle}>
-          HAWKINS
+        <Text style={styles.apiButtonText}>
+          🌐 Acessar site da Wikipédia ↗
         </Text>
+      </TouchableOpacity>
 
-        <Text style={styles.title}>
-          Perfil
-        </Text>
+      {/* TÍTULO DOS DEUSES */}
 
-        <Text style={styles.subtitle}>
-          Conheça uma das personagens centrais
-          do universo de Stranger Things.
-        </Text>
+      <Text style={styles.secaoTitulo}>
+        ✨ Conheça os principais deuses
+      </Text>
 
-        {/* AVATAR */}
+      <Text style={styles.instrucao}>
+        Clique em um deus para descobrir sua história,
+        seus poderes e sua importância.
+      </Text>
 
-        <View style={styles.avatarContainer}>
+      {/* LISTA DE DEUSES */}
 
-          <View style={styles.avatar}>
-            <Text style={styles.avatarText}>
-              🧇
-            </Text>
-          </View>
+      {deuses.map((deus, index) => (
 
-          <View style={styles.status}>
+        <View key={index} style={styles.deusCard}>
 
-            <View style={styles.statusDot} />
+          <TouchableOpacity
+            style={styles.deusBotao}
+            onPress={() =>
+              setDeusSelecionado(
+                deusSelecionado === index ? null : index
+              )
+            }
+            activeOpacity={0.7}
+          >
 
-            <Text style={styles.statusText}>
-              Poderes Psíquicos
+            <Text style={styles.deusNome}>
+              {deus.nome}
             </Text>
 
-          </View>
+            <Text style={styles.seta}>
+              {deusSelecionado === index ? '−' : '+'}
+            </Text>
+
+          </TouchableOpacity>
+
+          {/* INFORMAÇÕES DO DEUS */}
+
+          {deusSelecionado === index && (
+
+            <View style={styles.deusInformacoes}>
+
+              <Text style={styles.deusFuncao}>
+                {deus.funcao}
+              </Text>
+
+              <View style={styles.linhaDourada} />
+
+              <Text style={styles.texto}>
+                {deus.informacao}
+              </Text>
+
+            </View>
+
+          )}
 
         </View>
 
-        {/* CARD DO PERFIL */}
+      ))}
 
-        <View style={styles.profileCard}>
+      <Text style={styles.rodape}>
+        OLIMPO • DEUSES • HISTÓRIA
+      </Text>
 
-          <Text style={styles.cardTitle}>
-            Eleven
-          </Text>
-
-          <Text style={styles.cardDescription}>
-            Uma garota com habilidades psíquicas extraordinárias
-            que escapa do laboratório de Hawkins e encontra
-            novos amigos enquanto descobre a verdade sobre
-            seu passado e o Mundo Invertido.
-          </Text>
-
-          {/* CIDADE */}
-
-          <View style={styles.infoLine}>
-
-            <Text style={styles.icon}>
-              🏘️
-            </Text>
-
-            <View>
-              <Text style={styles.label}>
-                CIDADE
-              </Text>
-
-              <Text style={styles.value}>
-                Hawkins
-              </Text>
-            </View>
-
-          </View>
-
-          {/* HABILIDADE */}
-
-          <View style={styles.infoLine}>
-
-            <Text style={styles.icon}>
-              🧠
-            </Text>
-
-            <View>
-              <Text style={styles.label}>
-                HABILIDADE
-              </Text>
-
-              <Text style={styles.value}>
-                Poderes Psíquicos
-              </Text>
-            </View>
-
-          </View>
-
-          {/* ORIGEM */}
-
-          <View style={styles.infoLine}>
-
-            <Text style={styles.icon}>
-              🧪
-            </Text>
-
-            <View>
-              <Text style={styles.label}>
-                ORIGEM
-              </Text>
-
-              <Text style={styles.value}>
-                Laboratório de Hawkins
-              </Text>
-            </View>
-
-          </View>
-
-          {/* MELHOR AMIGO */}
-
-          <View style={styles.infoLine}>
-
-            <Text style={styles.icon}>
-              🤝
-            </Text>
-
-            <View>
-              <Text style={styles.label}>
-                MELHOR AMIGO
-              </Text>
-
-              <Text style={styles.value}>
-                Mike Wheeler
-              </Text>
-            </View>
-
-          </View>
-
-          {/* PESSOAS IMPORTANTES */}
-
-          <View style={styles.infoLine}>
-
-            <Text style={styles.icon}>
-              ❤️
-            </Text>
-
-            <View>
-              <Text style={styles.label}>
-                PESSOAS IMPORTANTES
-              </Text>
-
-              <Text style={styles.value}>
-                Amigos e família
-              </Text>
-            </View>
-
-          </View>
-
-        </View>
-
-        {/* CARD PODERES */}
-
-        <View style={styles.powerCard}>
-
-          <Text style={styles.powerIcon}>
-            👁️
-          </Text>
-
-          <Text style={styles.powerTitle}>
-            Os Poderes
-          </Text>
-
-          <Text style={styles.powerDescription}>
-            Eleven possui habilidades psíquicas que permitem
-            mover objetos, acessar pensamentos e estabelecer
-            conexões com outras dimensões.
-          </Text>
-
-          <View style={styles.redLine} />
-
-          <Text style={styles.powerSmall}>
-            FORÇA • CORAGEM • AMIZADE
-          </Text>
-
-        </View>
-
-        {/* FRASE */}
-
-        <View style={styles.quoteCard}>
-
-          <Text style={styles.quote}>
-            “Amigos não mentem.”
-          </Text>
-
-          <View style={styles.line} />
-
-          <Text style={styles.author}>
-            — Eleven
-          </Text>
-
-        </View>
-
-        {/* RODAPÉ */}
-
-        <Text style={styles.footer}>
-          🔴 Hawkins • Amizade • Mundo Invertido 🔴
-        </Text>
-
-      </ScrollView>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
 
-  /* FUNDO */
-
   container: {
     flex: 1,
-    backgroundColor: '#050307',
+    backgroundColor: '#10182C',
   },
 
-  content: {
-    alignItems: 'center',
-
-    paddingHorizontal: 22,
-
-    paddingTop: 55,
-
+  conteudo: {
+    padding: 22,
+    paddingTop: 45,
     paddingBottom: 40,
   },
 
-  /* DECORAÇÕES */
-
-  decor1: {
-    position: 'absolute',
-
-    top: 65,
-    left: 25,
-
-    color: '#E50914',
-
-    fontSize: 25,
-
-    textShadowColor: '#FF1725',
-    textShadowRadius: 8,
+  decoracao: {
+    color: '#D4AF37',
+    fontSize: 30,
+    textAlign: 'right',
   },
 
-  decor2: {
-    position: 'absolute',
-
-    top: 45,
-    right: 25,
-
+  decoracao2: {
+    color: '#D4AF37',
     fontSize: 28,
-
-    textShadowColor: '#FF1725',
-    textShadowRadius: 12,
+    marginTop: -15,
   },
 
-  decor3: {
-    position: 'absolute',
-
-    top: 330,
-    left: 25,
-
-    color: '#E50914',
-
-    fontSize: 23,
+  titulo: {
+    color: '#D4AF37',
+    fontSize: 27,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    marginTop: 20,
+    letterSpacing: 2,
   },
 
-  decor4: {
-    position: 'absolute',
-
-    top: 500,
-    right: 25,
-
-    fontSize: 28,
-
-    opacity: 0.45,
-  },
-
-  /* TÍTULO */
-
-  smallTitle: {
-    color: '#E50914',
-
-    fontSize: 11,
-
-    fontWeight: '900',
-
-    letterSpacing: 4,
-
-    marginBottom: 8,
-
-    textShadowColor: '#7A0010',
-    textShadowRadius: 6,
-  },
-
-  title: {
-    color: '#FFFFFF',
-
-    fontSize: 38,
-
-    fontWeight: '900',
-
-    textShadowColor: '#7A0010',
-
-    textShadowOffset: {
-      width: 1,
-      height: 1,
-    },
-
-    textShadowRadius: 8,
-  },
-
-  subtitle: {
-    color: '#B9AEB2',
-
+  subtitulo: {
+    color: '#D8D8D8',
     fontSize: 14,
-
     textAlign: 'center',
-
-    lineHeight: 21,
-
-    marginTop: 12,
-
-    maxWidth: 300,
-  },
-
-  /* AVATAR */
-
-  avatarContainer: {
-    alignItems: 'center',
-
-    marginTop: 25,
-
-    marginBottom: 20,
-  },
-
-  avatar: {
-    width: 110,
-
-    height: 110,
-
-    borderRadius: 55,
-
-    backgroundColor: '#12070A',
-
-    borderWidth: 3,
-
-    borderColor: '#E50914',
-
-    alignItems: 'center',
-
-    justifyContent: 'center',
-
-    shadowColor: '#FF1725',
-
-    shadowOpacity: 0.65,
-
-    shadowRadius: 20,
-
-    elevation: 10,
-  },
-
-  avatarText: {
-    fontSize: 58,
-  },
-
-  status: {
-    flexDirection: 'row',
-
-    alignItems: 'center',
-
     marginTop: 10,
+    marginBottom: 25,
+    lineHeight: 22,
   },
 
-  statusDot: {
-    width: 8,
-
-    height: 8,
-
-    borderRadius: 4,
-
-    backgroundColor: '#E50914',
-
-    marginRight: 7,
-
-    shadowColor: '#FF1725',
-
-    shadowOpacity: 0.9,
-
-    shadowRadius: 6,
-  },
-
-  statusText: {
-    color: '#967F84',
-
-    fontSize: 12,
-  },
-
-  /* CARD DO PERFIL */
-
-  profileCard: {
-    width: '100%',
-
-    backgroundColor: '#10070A',
-
-    borderRadius: 22,
-
-    padding: 22,
-
-    borderWidth: 1,
-
-    borderColor: '#4B1720',
-
-    shadowColor: '#000000',
-
-    shadowOpacity: 0.4,
-
-    shadowRadius: 8,
-
-    elevation: 4,
-  },
-
-  cardTitle: {
-    color: '#E50914',
-
-    fontSize: 23,
-
-    fontWeight: '900',
-
-    textAlign: 'center',
-
-    textShadowColor: '#7A0010',
-
-    textShadowRadius: 6,
-  },
-
-  cardDescription: {
-    color: '#C5B7BB',
-
-    fontSize: 13,
-
-    lineHeight: 20,
-
-    textAlign: 'center',
-
-    marginTop: 8,
-
+  iconeContainer: {
+    alignSelf: 'center',
+    backgroundColor: '#202B45',
+    width: 100,
+    height: 100,
+    borderRadius: 50,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 2,
+    borderColor: '#D4AF37',
     marginBottom: 20,
   },
 
-  infoLine: {
-    flexDirection: 'row',
-
-    alignItems: 'center',
-
-    paddingVertical: 13,
-
-    borderTopWidth: 1,
-
-    borderTopColor: '#35151B',
-  },
-
-  icon: {
-    fontSize: 26,
-
-    width: 50,
-  },
-
-  label: {
-    color: '#806D72',
-
-    fontSize: 10,
-
-    fontWeight: '900',
-
-    letterSpacing: 1,
-  },
-
-  value: {
-    color: '#FFFFFF',
-
-    fontSize: 15,
-
-    fontWeight: '600',
-
-    marginTop: 3,
-  },
-
-  /* CARD PODERES */
-
-  powerCard: {
-    width: '100%',
-
-    backgroundColor: '#18070D',
-
-    borderRadius: 22,
-
-    padding: 22,
-
-    marginTop: 18,
-
-    alignItems: 'center',
-
-    borderWidth: 1,
-
-    borderColor: '#7A1A28',
-
-    shadowColor: '#E50914',
-
-    shadowOpacity: 0.2,
-
-    shadowRadius: 18,
-
-    elevation: 6,
-  },
-
-  powerIcon: {
+  icone: {
     fontSize: 48,
-
-    marginBottom: 5,
-
-    textShadowColor: '#FF1725',
-
-    textShadowRadius: 10,
   },
 
-  powerTitle: {
-    color: '#FFFFFF',
-
-    fontSize: 22,
-
-    fontWeight: '900',
-
-    textShadowColor: '#E50914',
-
-    textShadowRadius: 7,
-  },
-
-  powerDescription: {
-    color: '#C5AEB3',
-
-    fontSize: 13,
-
-    lineHeight: 20,
-
-    textAlign: 'center',
-
-    marginTop: 8,
-  },
-
-  redLine: {
-    width: 45,
-
-    height: 2,
-
-    backgroundColor: '#E50914',
-
-    marginVertical: 13,
-
-    shadowColor: '#FF1725',
-
-    shadowOpacity: 0.9,
-
-    shadowRadius: 8,
-  },
-
-  powerSmall: {
-    color: '#E50914',
-
-    fontSize: 9,
-
-    fontWeight: '900',
-
-    letterSpacing: 1.3,
-  },
-
-  /* FRASE */
-
-  quoteCard: {
-    width: '100%',
-
-    backgroundColor: '#12070A',
-
-    borderRadius: 20,
-
-    padding: 22,
-
-    marginTop: 18,
-
+  apiButton: {
+    backgroundColor: '#D4AF37',
+    padding: 15,
+    borderRadius: 12,
     alignItems: 'center',
+    marginBottom: 30,
+  },
 
+  apiButtonText: {
+    color: '#10182C',
+    fontWeight: 'bold',
+    fontSize: 14,
+  },
+
+  secaoTitulo: {
+    color: '#D4AF37',
+    fontSize: 21,
+    fontWeight: 'bold',
+    marginBottom: 10,
+  },
+
+  instrucao: {
+    color: '#D8D8D8',
+    fontSize: 14,
+    marginBottom: 20,
+    lineHeight: 21,
+  },
+
+  deusCard: {
+    backgroundColor: '#202B45',
+    borderRadius: 14,
     borderWidth: 1,
-
-    borderColor: '#4B1720',
-
-    shadowColor: '#E50914',
-
-    shadowOpacity: 0.12,
-
-    shadowRadius: 12,
-
-    elevation: 4,
+    borderColor: '#8D752F',
+    marginBottom: 13,
+    overflow: 'hidden',
   },
 
-  quote: {
-    color: '#FFFFFF',
+  deusBotao: {
+    padding: 18,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
 
+  deusNome: {
+    color: '#D4AF37',
+    fontSize: 17,
+    fontWeight: 'bold',
+  },
+
+  seta: {
+    color: '#D4AF37',
+    fontSize: 25,
+    fontWeight: 'bold',
+  },
+
+  deusInformacoes: {
+    paddingHorizontal: 18,
+    paddingBottom: 20,
+    paddingTop: 8,
+    borderTopWidth: 1,
+    borderTopColor: '#59627A',
+  },
+
+  deusFuncao: {
+    color: '#D4AF37',
     fontSize: 16,
-
-    fontStyle: 'italic',
-
-    lineHeight: 24,
-
-    textAlign: 'center',
+    fontWeight: 'bold',
+    marginBottom: 5,
+    lineHeight: 23,
   },
 
-  line: {
-    width: 45,
-
+  linhaDourada: {
+    width: 40,
     height: 2,
-
-    backgroundColor: '#E50914',
-
+    backgroundColor: '#D4AF37',
     marginVertical: 12,
   },
 
-  author: {
-    color: '#806D72',
-
-    fontSize: 12,
+  texto: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    lineHeight: 24,
+    textAlign: 'justify',
   },
 
-  /* RODAPÉ */
-
-  footer: {
-    color: '#806D72',
-
-    fontSize: 11,
-
+  rodape: {
+    color: '#B89535',
+    fontSize: 10,
+    textAlign: 'center',
     marginTop: 25,
+    letterSpacing: 2,
   },
 
 });
